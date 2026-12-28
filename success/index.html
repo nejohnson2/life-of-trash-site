@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Successful testing | Life of Trash</title>
+	<meta name="description" content="Life of Trash: stories and research about where our trash goes.">
+	<link rel="icon" type="image/png" href="../img/trashIcon.png">
+	<link rel="stylesheet" href="../css/bootstrap.min.css">
+	<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container">
+	<div class="masthead">
+		<ul class="nav nav-pills pull-right"><li><a href="../maplive/">Map</a></li><li><a href="../info/">Info</a></li><li><a href="../engage/">Engage</a></li><li class="active"><a href="../blog/">Stories</a></li><li><a href="../lab/">Lab</a></li></ul>
+		<h3 class="muted"><a class="brand" href="../"><img src="../img/mainlogo.png" alt="Life of Trash"></a></h3>
+		<hr>
+	</div>
+	<div class="content">
+<div class="container-narrow" style="text-align: left;">
+	<h1 style="text-align: center;"> Successful testing</h1>
+		<p class="lead" style="text-align:left; text-indent: 50px;"> After weeks of development, the “Life of Trash” app has undergone preliminary testing with great success, and a few bumps.  App development began on the android platform primarily because of its open source nature, access to a large community and ability to be deployed on less expensive phones.  The first iteration of the app focused mainly on the essential elements to make the app useful, location updates and sending automatic SMS’s.   </p>
+
+		<p class="lead" style="text-align:left; text-indent: 50px;"> After the app was built in a basic form, I first began to set the automatic SMS messages every five minutes while I went for a brief walk around the neighborhood.  Upon returning and access the Life of Trash website to verify coordinate accuracy and proper automation.
+ </p>
+ 
+ 		<p class="lead" style="text-align:left; text-indent: 50px;"> The results seemed positive with successful coordinates and regular SMS messages being sent over the course of the walk.  I then moved the testing into a second phase to check the duration of the phones life while only running the app.  This required charging the phone fully and launching the app until the phone’s battery died.  
+
+ </p>
+ 	<h1>Initial Failures</h1>
+ <p class="lead" style="text-align:left; text-indent: 50px;"> The second phase of testing began on a Thursday evening as went upon my normal routine.  The following morning I decided to verify the app was still performing by again checking into my twilio account.  To my surprise, the account had been suspended due to lack of funds which was surprising given the low cost of  SMS messages and the amount of fund that were previously in the account. </p>
+
+ 		<img style="
+    display: block;
+    margin-left: auto;
+    margin-right: auto; " src="../img/smsMessages-01.png" alt="">
+
+
+	
+	<p class="lead" style="text-align:left; text-indent: 50px;"> As I began to investigate, I realized that the app had fired over 2,000 messages through the night using all of the funds in the account.  Though the phone was supposed to send and SMS every 15minuets, it began firing messages every 30 seconds.
+</p>
+	<p class="lead">Looking into what caused this in the code, I realized that the function to send an SMS was mistakenly placed inside the function that checks for new locations.  Therefor, each time the phone looked for a new location, it sent an SMS with that new location.  Lesson learned.</p>
+
+	<img style="
+    display: block;
+    margin-left: auto;
+    margin-right: auto; " src="../img/successTwilioChart-01.png" alt="">
+
+
+	<hr>
+	
+	<h1>Looking at the code</h1>
+				
+	<p class="lead">Android programing has many interesting aspects of which I was able to take advantage .  One of the more important aspects to the app is the ability to send and automated SMS.  This requires the use of an alarm in combination with a broadcast receiver.</p>
+
+	<p class="lead">The broadcast receiver is function that gets called when a core function of the phone is setup.  One core function which is available to android programming is an alarm.  With a few lines of code, one can set an alarm to send a message which the broadcast receiver is setup to listen.  When the broadcast receiver receives this message, it can perform other tasks available to it.</p>
+
+	<p class="lead">The below code takes the current time, adds 15minutes and then sets the AlarmManager to send a message after the 15 minutes has expired thus triggering the SMS.</p>	
+	
+	<pre style="text-align:left;">public void setTimer(){
+	
+	// Setup the broadcast receiver to listen for an alarm
+	Intent intent = new Intent(this, BroadCastReceiver.class);
+	intent.putExtra("alarm_message", "O'Doyle Rules!");
+	
+	PendingIntent sender = PendingIntent.getBroadcast(this.
+	getApplicationContext(), 192837, intent, PendingIntent.FLAG_UPDATE_CURRENT);
+
+        // add 15 minutes to the current time
+        Calendar cal = Calendar.getInstance();
+        cal.add(Calendar.MINUTE, 15);	
+
+        // Get the AlarmManager service
+        AlarmManager am = (AlarmManager) getSystemService(ALARM_SERVICE);
+        am.set(AlarmManager.RTC_WAKEUP, cal.getTimeInMillis(), sender);	
+
+        finish();
+    	
+    }</pre>	
+    
+   	<hr>
+	<h1>Future Iterrations</h1>
+	<p class="lead" style="text-align:left; text-indent: 50px;">As of right now the basic functionality of the app is working.  An alarm is set to fire every 15 minutes which then causes the phone to get its current coordinates and send them to a specific phone number via SMS.  
+ </p>
+<p class="lead" style="text-align:left; text-indent: 50px;"> In the next iteration, I plan on accessing the core services of the phone and suspend automate a suspension of those functions.  This will cause the phone to shut down as much as possible until the moment when it needs to gather its location and send those coordinates back to the central server.  This will be an important element because it will increase the battery life by a few days allow the tracking of trash to extend further.</p>
+
+					
+</div>
+	</div>
+</div>
+<footer class="footer">
+	<div class="container">
+		<p>&copy; 2013 Trash Lab<br>Nicholas Johnson - <a href="mailto:nejohnson2@gmail.com">nejohnson2@gmail.com</a></p>
+	</div>
+</footer>
+</body>
+</html>

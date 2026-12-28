@@ -1,0 +1,118 @@
+body {
+	padding-top: 20px;
+	padding-bottom: 40px;
+
+}
+.row {
+	text-align: center;
+}
+
+.header{
+	padding: 20px 0 60px;
+	text-align: center;
+}
+
+.large-title{
+	font-weight: bold;
+	font-size: 86px;
+	line-height: 80px;
+}
+#iconlist{
+height: 400px;
+}
+
+.logoicon{
+float: left;
+text-align: center;
+font-weight: bold;
+font-size:16px;
+cursor: pointer;
+}
+
+.logoicon:hover img{
+opacity: 0.3;
+}
+.logoicon img{
+margin-bottom: 20px;
+opacity: 1;
+}
+.container-narrow {
+	margin: 0 auto;
+	max-width: 700px;
+}
+.container-narrow > hr {
+	margin: 30px 0;
+}
+.jumbotron {
+	margin: 60px 0;
+	text-align: center;
+}
+.jumbotron h1 {
+	font-size: 72px;
+	line-height: 1;
+}
+.footer {
+	padding-top: 20px;
+	height: 40px;
+	text-align: center;
+}
+.featurette-divider {
+	margin: 80px 0;
+}
+.featurette {
+	display: block;
+	padding-top: 0px;
+	overflow: hidden;
+}
+.featureette-image{
+	display: block;
+	float: right;
+	margin-top: 0px;
+	vertical-align: middle;
+}
+.featurette-image.pull-right{
+	margin-left: 40px;
+
+
+}
+.featurette-heading {
+	font-size: 50px;
+	font-weight: 300;
+	line-height: 1;
+	letter-spacing: -1px;
+}
+
+/* from example.css */
+html, body { background: white; font-family: "Helvetica", Arial, sans-serif; }
+p, h1 { margin: 0 40px 20px; }
+
+/******** Additions for the static site *********/
+.center { text-align: center; }
+.center img { border: 1px solid #ddd; }
+.nav-pills > .active > a, .nav-pills > .active > a:hover { background: none; color: #333; }
+.container-narrow { overflow-wrap: break-word; }
+.footer .container { height: auto; }
+pre { overflow-x: auto; white-space: pre; word-break: normal; }
+
+@media (max-width: 979px) {
+	.container, .row, .row-fluid, .span4 { width: auto !important; max-width: 940px; }
+	.container { padding-left: 15px; padding-right: 15px; }
+	.row, .row-fluid { margin-left: 0; }
+}
+@media (max-width: 767px) {
+	.row .span4, .row-fluid [class*="span"] { float: none !important; width: auto !important; margin: 0 0 30px; text-align: center; }
+	.row-fluid .span6 { text-align: left; }
+	.row-fluid ul { margin: 0; }
+	.masthead .nav { float: none; margin-bottom: 0; }
+	.masthead .nav > li { float: left; }
+	.nav-pills > li > a { padding: 6px 8px; }
+	.masthead h3 { clear: both; }
+	p, h1 { margin-left: 0; margin-right: 0; }
+	h1 { font-size: 28px; line-height: 1.2; }
+	.lead { font-size: 18px; line-height: 1.5; text-indent: 0 !important; }
+	.jumbotron { margin: 30px 0; }
+	.jumbotron h1 { font-size: 40px; }
+	.featurette-divider { margin: 40px 0; }
+	.featurette-heading { font-size: 34px; }
+	.featurette-image.pull-right { float: none; display: block; margin: 0 auto 15px; }
+}
